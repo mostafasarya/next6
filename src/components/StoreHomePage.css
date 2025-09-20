@@ -1,0 +1,1571 @@
+/**
+ * DESIGN STORE PAGE CSS DOCUMENTATION
+ * ===================================
+ * 
+ * This file contains all styles for the StoreHomePage component, which serves as
+ * the main design interface for creating and customizing online stores.
+ * 
+ * COMPONENT STRUCTURE:
+ * ├── PlatformBar (Top navigation bar - now separate component)
+ * ├── EditorBarDrawer (Editor toolbar and sidebar - separate component)
+ * ├── StoreBar (Store branding and actions - separate component)
+ * └── MainContent (Central design area)
+ * 
+ * Z-INDEX HIERARCHY:
+ * ├── StoreBar Components: 20000 (cart, wishlist, search, auth modals)
+ * ├── MobileSimulator: 9999
+ * ├── EditorBar Modals: 2000 (logo settings, language settings)
+ * ├── PlatformBar: 2 (top app bar)
+ * ├── EditorBar: 1000
+ * ├── Sidebar: 999
+ * └── StoreBar: 998
+ * 
+ * RESPONSIVE BREAKPOINTS:
+ * ├── Desktop: > 768px
+ * ├── Tablet: 768px - 1024px
+ * └── Mobile: < 768px
+ */
+
+/* ==========================================================================
+   MAIN CONTAINER
+   ========================================================================== */
+
+/**
+ * Main page container that wraps the entire design store interface
+ * Provides full viewport height and light gray background
+ * Uses flexbox layout to ensure footer stays at bottom
+ */
+.design-store-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+/* ==========================================================================
+   STORE BAR SECTION
+   ========================================================================== */
+
+/**
+ * Store Bar - Relative positioning in document flow
+ * Contains store logo, upload controls, and action buttons
+ * Position: Relative (follows document flow)
+ * Z-index: 998 (below EditorBar modals but above main content)
+ */
+.store-bar {
+  position: relative;
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #e1e5e9;
+  display: flex;
+  align-items: center;
+  z-index: 998;
+  min-height: 60px;
+}
+
+/**
+ * Store Bar Content Container
+ * Flexbox layout with space-between for logo section and action buttons
+ * Max-width: 1200px for consistent layout across screen sizes
+ */
+.store-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /*max-width: 1200px;*/
+  margin: 0 auto;
+  width: 100%;
+}
+
+/**
+ * Store Logo Section
+ * Contains logo placeholder, upload button, and settings button
+ * Flexbox layout with 12px gap between elements
+ */
+.store-logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/**
+ * Logo Container
+ * Relative positioning for absolute positioned upload button
+ * Flexbox layout for logo and control buttons
+ */
+.logo-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/**
+ * Logo Placeholder
+ * 60x60px container for store logo with dashed border
+ * Shows upload icon when no logo is present
+ * Hover effects for better UX
+ */
+.logo-placeholder {
+  width: 60px;
+  height: 60px;
+  background: #f8f9fa;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.logo-placeholder:hover {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+.logo-icon {
+  font-size: 24px;
+  color: #999;
+}
+
+.store-logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.logo-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.logo-control-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo-control-btn:hover {
+  background: #c0392b;
+  transform: scale(1.1);
+}
+
+.upload-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+}
+
+.settings-btn {
+  margin-left: 8px;
+}
+
+/**
+ * Store Bar Actions
+ * Right-side action buttons: language, cart, wishlist, search, account
+ * Flexbox layout with 12px gap between buttons
+ */
+.store-bar-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/**
+ * Store Action Button
+ * Base styles for all action buttons in the store bar
+ * Circular buttons with hover effects and consistent sizing
+ * Icons: language (A/🌐), cart (🛒), wishlist (❤️), search (🔍), account (👤)
+ */
+.store-action-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #666;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.store-action-btn:hover {
+  background: #f8f9fa;
+  color: #333;
+}
+
+/* ==========================================================================
+   BADGE STYLES
+   ========================================================================== */
+
+/**
+ * Cart Badge
+ * Notification badge for cart items count
+ * Positioned absolutely on top-right of cart button
+ */
+.cart-btn {
+  position: relative;
+}
+
+/**
+ * Cart Badge
+ * Red circular badge showing number of items in cart
+ * Pulsing animation to draw attention
+ * Minimum width ensures proper display of double-digit numbers
+ */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  border: 2px solid #000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: pulse 2s infinite;
+}
+
+/**
+ * Pulse Animation
+ * Subtle scaling animation for notification badges
+ * 2-second infinite loop to draw user attention
+ */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.store-action-btn.language-btn {
+  position: relative;
+}
+
+.store-action-btn.language-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
+
+
+/* Cart Drawer Styles */
+
+
+
+
+
+/**
+ * Wishlist Badge
+ * Notification badge for wishlist items count
+ * Similar styling to cart badge but with different color
+ */
+.wishlist-btn {
+  position: relative;
+}
+
+.wishlist-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+/* Wishlist Drawer */
+.wishlist-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.wishlist-drawer {
+  width: 400px;
+  height: 100vh;
+  background: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 0.3s ease-out;
+}
+
+.wishlist-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e9ecef;
+  background: #f8f9fa;
+}
+
+.wishlist-drawer-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.close-wishlist-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.close-wishlist-btn:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.wishlist-drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Empty Wishlist */
+.empty-wishlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #6c757d;
+}
+
+.empty-wishlist-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-wishlist p {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+}
+
+/* Wishlist Items */
+.wishlist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: white;
+  transition: box-shadow 0.2s;
+}
+
+.wishlist-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-item-image {
+  font-size: 40px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.wishlist-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.wishlist-item-details h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+  line-height: 1.3;
+}
+
+.wishlist-item-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.current-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.original-price {
+  font-size: 14px;
+  color: #6c757d;
+  text-decoration: line-through;
+}
+
+.wishlist-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.add-to-cart-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.add-to-cart-btn:hover {
+  background: #0056b3;
+}
+
+.remove-wishlist-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-wishlist-btn:hover {
+  background: #c82333;
+}
+
+/* Wishlist Footer */
+.wishlist-drawer-footer {
+  padding: 20px;
+  border-top: 1px solid #e9ecef;
+  background: #f8f9fa;
+}
+
+.wishlist-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #495057;
+}
+
+.total-count {
+  font-weight: 600;
+  color: #212529;
+  font-size: 16px;
+}
+
+.view-all-btn {
+  width: 100%;
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.view-all-btn:hover {
+  background: #218838;
+}
+
+/* Responsive Design for Wishlist */
+@media (max-width: 768px) {
+  .wishlist-drawer {
+    width: 100%;
+    
+  }
+  
+  .wishlist-item {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .wishlist-item-image {
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .wishlist-item-details h4 {
+    font-size: 14px;
+  }
+  
+  .current-price {
+    font-size: 14px;
+  }
+  
+  .original-price {
+    font-size: 12px;
+  }
+  
+  .add-to-cart-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+  
+  .remove-wishlist-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}
+
+/* Search Overlay */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 1000;
+  padding-top: 100px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.search-container {
+  width: 90%;
+  max-width: 800px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  max-height: 80vh;
+  overflow: hidden;
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e9ecef;
+  background: #f8f9fa;
+}
+
+.search-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.close-search-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.close-search-btn:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.search-form {
+  padding: 20px;
+}
+
+.search-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 18px;
+  color: #6c757d;
+  z-index: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 16px 16px 50px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: #007bff;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.clear-search-btn:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.search-results {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+
+.search-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.search-results-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.results-count {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+}
+
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.no-results p {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+
+.search-suggestions {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Search Products */
+.search-products {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-product-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: white;
+  transition: box-shadow 0.2s;
+}
+
+.search-product-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-product-image {
+  font-size: 40px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.search-product-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-product-details h5 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+  line-height: 1.3;
+}
+
+.search-product-category {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.search-product-description {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #495057;
+  line-height: 1.4;
+}
+
+.search-product-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.search-product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.add-to-cart-search-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.add-to-cart-search-btn:hover {
+  background: #0056b3;
+}
+
+.add-to-wishlist-search-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-to-wishlist-search-btn:hover {
+  background: #c82333;
+}
+
+/* Search Suggestions */
+.search-suggestions-container {
+  padding: 20px 0;
+}
+
+.search-suggestions-container h4 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.popular-searches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.search-suggestion-btn {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  color: #495057;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-suggestion-btn:hover {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* Responsive Design for Search */
+@media (max-width: 768px) {
+  .search-overlay {
+    padding-top: 50px;
+  }
+  
+  .search-container {
+    width: 95%;
+    max-height: 90vh;
+  }
+  
+  .search-header {
+    padding: 16px;
+  }
+  
+  .search-form {
+    padding: 16px;
+  }
+  
+  .search-input {
+    padding: 12px 12px 12px 40px;
+    font-size: 14px;
+  }
+  
+  .search-icon {
+    left: 12px;
+    font-size: 16px;
+  }
+  
+  .clear-search-btn {
+    right: 12px;
+  }
+  
+  .search-results {
+    padding: 0 16px 16px;
+  }
+  
+  .search-product-item {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .search-product-image {
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .search-product-details h5 {
+    font-size: 14px;
+  }
+  
+  .search-product-category,
+  .search-product-description {
+    font-size: 12px;
+  }
+  
+  .search-product-price {
+    font-size: 14px;
+  }
+  
+  .add-to-cart-search-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+  
+  .add-to-wishlist-search-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .popular-searches {
+    gap: 8px;
+  }
+  
+  .search-suggestion-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* User Avatar */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Authentication Modal */
+.auth-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.auth-modal {
+  width: 90%;
+  max-width: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e9ecef;
+  background: #f8f9fa;
+  border-radius: 12px 12px 0 0;
+}
+
+.auth-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.close-auth-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.close-auth-btn:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.auth-form {
+  padding: 20px;
+}
+
+.auth-form .form-group {
+  margin-bottom: 16px;
+}
+
+.auth-form .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.auth-form .form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e9ecef;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.auth-form .form-group input:focus {
+  border-color: #007bff;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #495057;
+  margin: 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.auth-submit-btn:hover {
+  background: #0056b3;
+}
+
+.auth-footer {
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid #e9ecef;
+  background: #f8f9fa;
+  border-radius: 0 0 12px 12px;
+}
+
+.auth-footer p {
+  margin: 0;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.switch-auth-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.switch-auth-btn:hover {
+  color: #0056b3;
+}
+
+/* User Profile Dropdown */
+.user-profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 250px;
+  z-index: 1000;
+  animation: slideInDown 0.2s ease-out;
+}
+
+.user-profile-content {
+  padding: 16px;
+}
+
+.user-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 16px;
+}
+
+.user-profile-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e9ecef;
+}
+
+.user-profile-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.user-profile-info p {
+  margin: 0;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.user-profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #495057;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: left;
+  width: 100%;
+}
+
+.profile-action-btn:hover {
+  background: #f8f9fa;
+}
+
+.action-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.logout-btn {
+  color: #dc3545;
+  border-top: 1px solid #e9ecef;
+  margin-top: 8px;
+  padding-top: 16px;
+}
+
+.logout-btn:hover {
+  background: #fff5f5;
+}
+
+/* Responsive Design for Auth */
+@media (max-width: 768px) {
+  .auth-modal {
+    width: 95%;
+    margin: 20px;
+  }
+  
+  .auth-header,
+  .auth-form,
+  .auth-footer {
+    padding: 16px;
+  }
+  
+  .auth-form .form-group input {
+    padding: 10px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .user-profile-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 300px;
+  }
+}
+
+/* Responsive Design for Cart Drawer */
+@media (max-width: 768px) {
+  .cart-drawer {
+    width: 100vw;
+  }
+  
+  .cart-drawer-header {
+    padding: 16px;
+  }
+  
+  .cart-drawer-content {
+    padding: 16px;
+  }
+  
+  .cart-item {
+    padding: 12px;
+  }
+  
+  .cart-item-image {
+    font-size: 24px;
+  }
+  
+  .cart-item-details h4 {
+    font-size: 14px;
+  }
+  
+  .cart-item-price {
+    font-size: 14px;
+  }
+  
+  .quantity-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+  
+  .quantity-value {
+    font-size: 14px;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   MAIN CONTENT AREA
+   ========================================================================== */
+
+/**
+ * Main Content Container
+ * Central design area below the relative bars
+ * Flex: 1 to take remaining space
+ * No margin-top needed with relative positioning
+ * Smooth transitions for sidebar open/close states
+ * Light gray background for content separation
+ */
+.main-content {
+  flex: 1;
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+  background: #ecf0f1;
+  position: relative;
+}
+
+/**
+ * Sidebar Open State
+ * When sidebar is open, main content shifts right by 280px
+ * Smooth transition animation for better UX
+ */
+.main-content.sidebar-open {
+  margin-left: 280px;
+}
+
+/**
+ * Content Area
+ * Flexbox container for main content layout
+ * Full height with column direction for vertical stacking
+ */
+.content-area {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/**
+ * Content Body
+ * Main content area with centered layout
+ * Flex: 1 to take remaining space after other elements
+ * Centered alignment for design content
+ */
+.content-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+}
+
+/* ==========================================================================
+   SUPPORT BUTTON
+   ========================================================================== */
+
+/**
+ * Bottom Right Support Button
+ * Fixed position support/customer service button
+ * Positioned absolutely in bottom-right corner of main content
+ */
+.bottom-right-support {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+/**
+ * Support Button
+ * Red circular button with hover effects and shadow
+ * 50x50px size with centered icon
+ * Scale animation on hover for better interactivity
+ */
+.support-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.support-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(231, 76, 60, 0.4);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+/**
+ * Mobile Responsive Styles
+ * Breakpoint: 768px and below
+ * Adjusts layout, sizing, and positioning for mobile devices
+ * Sidebar becomes full-width overlay on mobile
+ */
+@media (max-width: 768px) {
+  .editor-bar,
+  .store-bar {
+    padding: 0 10px;
+    height: 50px;
+  }
+  
+  .editor-bar {
+    top: 50px;
+  }
+  
+  .store-bar {
+    top: 100px;
+  }
+  
+  .editor-center {
+    gap: 10px;
+  }
+  
+  .editor-text {
+    display: none;
+  }
+  
+  .sidebar.open {
+    width: 100%;
+  }
+  
+  .main-content.sidebar-open {
+    margin-left: 0;
+  }
+  
+  .content-body {
+    padding: 20px;
+  }
+
+  /**
+   * Mobile Bottom Sheet
+   * Logo settings modal becomes bottom sheet on mobile
+   * Slides up from bottom with rounded top corners
+   */
+  .logo-settings-overlay {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .logo-settings-drawer {
+    width: 100%;
+    max-width: none;
+    max-height: 70vh;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 0;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  /**
+   * Slide Up Animation
+   * Mobile-specific animation for bottom sheet modals
+   * Slides up from bottom with fade-in effect
+   */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* System Camera Icon */
+.system-camera-icon {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+  color: #8b5cf6;
+  border: 2px solid #c4b5fd;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.15);
+  position: relative;
+  overflow: hidden;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.system-camera-icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.system-camera-icon:hover::before {
+  left: 100%;
+}
+
+.system-camera-icon:hover {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border-color: #8b5cf6;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.25);
+}
+
+.system-camera-icon:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+.camera-svg {
+  width: 32px;
+  height: 32px;
+  transition: all 0.3s ease;
+}
+
+.system-camera-icon:hover .camera-svg {
+  transform: scale(1.1);
+}
+
+/* Mobile adjustments for camera icon */
+@media (max-width: 768px) {
+  .system-camera-icon {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .camera-svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+

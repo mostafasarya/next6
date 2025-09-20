@@ -1,0 +1,1199 @@
+/* ProductsManagementPage Styles */
+
+/* Base Page Layout */
+.products-management-container {
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding: 20px;
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  background: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 400px;
+  margin: 0 32px;
+}
+
+.search-input-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+  background: white;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.header-right {
+  display: flex;
+  gap: 12px;
+}
+
+.add-section-btn,
+.variants-table-btn,
+.add-product-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-section-btn {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.add-section-btn:hover {
+  background: #e5e7eb;
+}
+
+.variants-table-btn {
+  background: #28a745;
+  color: white;
+}
+
+.variants-table-btn:hover {
+  background: #1e7e34;
+}
+
+.add-product-btn {
+  background: #3b82f6;
+  color: white;
+}
+
+.add-product-btn:hover {
+  background: #2563eb;
+}
+
+/* Products Table - Odoo Style */
+.products-table {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  ;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 40px 2fr 60px 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  font-weight: 600;
+  color: #000000;
+  font-size: 13px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: none;
+  letter-spacing: normal;
+  user-select: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.header-cell:hover {
+  color: #007bff;
+}
+
+.header-cell.sortable::after {
+  content: "↕";
+  opacity: 0.3;
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+.header-cell.sortable.sorted-asc::after {
+  content: "↑";
+  opacity: 1;
+  color: #007bff;
+}
+
+.header-cell.sortable.sorted-desc::after {
+  content: "↓";
+  opacity: 1;
+  color: #007bff;
+}
+
+.header-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-checkbox input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Product Rows - Odoo Style */
+.product-row {
+  display: grid;
+  grid-template-columns: 40px 2fr 60px 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #f1f3f4;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.product-row:nth-child(even) {
+  background: #fafbfc;
+}
+
+.product-row:hover {
+  background: #e3f2fd !important;
+  border-color: #bbdefb;
+}
+
+.product-row.selected {
+  background: #e8f5e8 !important;
+  border-color: #c8e6c9;
+}
+
+.product-row-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-row-checkbox input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-name-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-variants {
+  font-size: 11px;
+  color: #6c757d;
+  font-style: italic;
+  line-height: 1.2;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variant-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.variant-name {
+  font-weight: 500;
+  color: #000000;
+}
+
+.variant-parameters {
+  font-size: 11px;
+  color: #6c757d;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-name {
+  font-weight: 500;
+  color: #000000;
+  margin-bottom: 2px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.product-name.clickable {
+  color: #007bff;
+  cursor: pointer;
+}
+
+.product-name.clickable:hover {
+  text-decoration: underline;
+}
+
+.product-number {
+  font-size: 11px;
+  color: #000000;
+  font-weight: 500;
+  min-width: 20px;
+}
+
+.product-image-container {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 3px;
+}
+
+.product-image {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 2px;
+  font-size: 16px;
+}
+
+/* Variant Creation Integration */
+.product-variants-section {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.product-variants-section .variant-creation-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.product-variants-section .variant-creation-content {
+  padding: 0;
+}
+
+/* Modal Integration */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.modal-content .variant-creation {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+/* Form Spacing */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* Buttons */
+.submit-btn,
+.cancel-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn {
+  background: #3b82f6;
+  color: white;
+}
+
+.submit-btn:hover {
+  background: #2563eb;
+}
+
+.cancel-btn {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.cancel-btn:hover {
+  background: #e5e7eb;
+}
+
+/* Section Styling - Odoo Style */
+.section-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 8px 16px;
+  background: #e9ecef;
+  border-bottom: 1px solid #dee2e6;
+  font-weight: 500;
+  color: #495057;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13px;
+  border-left: 3px solid #6c757d;
+}
+
+.section-row.fixed-header-section {
+  background: #007bff;
+  color: white;
+  border-left-color: #0056b3;
+}
+
+.section-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-name {
+  display: flex;
+  align-items: center;
+}
+
+.section-edit-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.section-edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  font-size: 13px;
+  color: #000000;
+  font-weight: 500;
+  background: white;
+}
+
+.section-edit-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.section-edit-input.fixed-header-input {
+  background: rgba(255, 255, 255, 0.9);
+  color: #212529;
+}
+
+.section-edit-input.regular-section-input {
+  background: white;
+}
+
+.section-edit-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.section-save-btn,
+.section-cancel-edit-btn {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.section-save-btn {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.section-save-btn:hover {
+  background: #1e7e34;
+  border-color: #1e7e34;
+}
+
+.section-cancel-edit-btn {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.section-cancel-edit-btn:hover {
+  background: #c82333;
+  border-color: #c82333;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.edit-section-btn,
+.delete-section-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 3px;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.edit-section-btn:hover,
+.delete-section-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.fixed-header-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.regular-section-edit-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Variant Row Styling - Odoo Style */
+.variant-row {
+  display: grid;
+  grid-template-columns: 40px 2fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 6px 16px 6px 40px;
+  border-bottom: 1px solid #f1f3f4;
+  background: #fdfefe;
+  border-left: 2px solid #dee2e6;
+  position: relative;
+}
+
+.variant-row:nth-child(even) {
+  background: #fafbfc;
+}
+
+.variant-row:hover {
+  background: #f0f8ff !important;
+  border-color: #bbdefb;
+}
+
+.variant-row.selected {
+  background: #e8f5e8 !important;
+  border-color: #c8e6c9;
+}
+
+.variant-cell {
+  padding-left: 20px;
+}
+
+.variant-name {
+  font-size: 13px;
+  color: #495057;
+  font-weight: 400;
+}
+
+/* Cell Styling - Odoo Style */
+.price-cell,
+.count-cell,
+.edit-count-cell,
+.sold-out-cell,
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.variants-indicator {
+  color: #6c757d;
+  font-style: italic;
+  font-size: 12px;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.current-price {
+  font-weight: 500;
+  color: #212529;
+  font-size: 13px;
+}
+
+.before-price {
+  font-size: 11px;
+  color: #6c757d;
+  text-decoration: line-through;
+}
+
+.save-amount {
+  font-size: 11px;
+  color: #28a745;
+  font-weight: 400;
+}
+
+.count-value {
+  font-weight: 500;
+  color: #000000;
+  font-size: 13px;
+}
+
+.edit-count-input {
+  width: 50px;
+  padding: 3px 6px;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 12px;
+  color: #000000;
+  font-weight: 500;
+  background: white;
+}
+
+.edit-count-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Button Styling - Odoo Style */
+.add-count-btn,
+.deduct-count-btn {
+  padding: 2px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  color: #495057;
+}
+
+.add-count-btn:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.deduct-count-btn:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.selling-btn {
+  padding: 3px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  color: #495057;
+  text-transform: capitalize;
+}
+
+.selling-btn.keep-selling {
+  background: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+.selling-btn.stop-selling {
+  background: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+
+.tracking-btn {
+  padding: 3px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  color: #495057;
+  text-transform: capitalize;
+}
+
+.tracking-btn.tracking {
+  background: #d1ecf1;
+  color: #0c5460;
+  border-color: #bee5eb;
+}
+
+.tracking-btn.not-tracking {
+  background: #f8f9fa;
+  color: #6c757d;
+  border-color: #dee2e6;
+}
+
+.dropdown-arrow {
+  color: #6c757d;
+  font-size: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.action-icons {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.product-row:hover .action-icons,
+.variant-row:hover .action-icons {
+  opacity: 1;
+}
+
+.edit-icon,
+.delete-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 3px;
+  font-size: 12px;
+  transition: background 0.2s ease;
+}
+
+.edit-icon:hover {
+  background: #e9ecef;
+}
+
+.delete-icon:hover {
+  background: #f8d7da;
+}
+
+/* Drag and Drop Styling - Odoo Style */
+.dragging {
+  opacity: 0.6;
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.drag-over {
+  border-top: 2px solid #007bff;
+  background: #e3f2fd;
+}
+
+/* Table Improvements */
+.products-table .table-header .header-cell:first-child {
+  justify-content: center;
+}
+
+/* Enhanced row selection styling */
+.product-row input[type="checkbox"]:checked + .product-cell,
+.variant-row input[type="checkbox"]:checked + .product-cell {
+  background: rgba(0, 123, 255, 0.1);
+}
+
+/* Improved responsive behavior */
+.products-table {
+  min-width: 800px;
+  overflow-x: auto;
+}
+
+/* Better spacing for actions */
+.actions-cell {
+  justify-content: flex-end;
+}
+
+/* Subtle border radius for buttons */
+.add-count-btn,
+.deduct-count-btn,
+.selling-btn,
+.tracking-btn {
+  border-radius: 2px;
+}
+
+/* Badge Cell Styling */
+.badge-cell {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.badge-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  background: white;
+  color: #000000;
+  transition: all 0.2s ease;
+}
+
+.badge-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.badge-input::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Focus states for accessibility */
+.edit-count-input:focus,
+.product-row-checkbox input:focus,
+.header-checkbox input:focus,
+.badge-input:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 1px;
+}
+
+/* Section Modal Styles - Odoo Design */
+.section-modal-content {
+  background: white;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.section-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.section-modal-title h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #212529;
+}
+
+.section-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-close-btn:hover {
+  background: #e9ecef;
+}
+
+.section-modal-body {
+  padding: 20px;
+}
+
+.section-description {
+  margin-bottom: 20px;
+}
+
+.section-description p {
+  color: #6c757d;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.section-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.label-icon {
+  font-size: 16px;
+}
+
+.section-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.section-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.section-input-hint {
+  font-size: 12px;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.section-form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.section-cancel-btn,
+.section-create-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.section-cancel-btn {
+  background: #f8f9fa;
+  color: #6c757d;
+  border-color: #ced4da;
+}
+
+.section-cancel-btn:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.section-create-btn {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.section-create-btn:hover:not(:disabled) {
+  background: #0056b3;
+  border-color: #0056b3;
+}
+
+.section-create-btn:disabled {
+  background: #e9ecef;
+  color: #adb5bd;
+  border-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .products-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .header-center {
+    order: 3;
+    margin: 0;
+    max-width: none;
+  }
+  
+  .table-header,
+  .product-row,
+  .variant-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .form-row .form-group {
+    margin-bottom: 16px;
+  }
+
+  /* Section Modal Responsive */
+  .section-modal-content {
+    width: 95%;
+    max-width: 400px;
+    margin: 10px;
+  }
+  
+  .section-modal-header {
+    padding: 12px 16px;
+  }
+  
+  .section-modal-title h2 {
+    font-size: 16px;
+  }
+  
+  .section-modal-body {
+    padding: 16px;
+  }
+  
+  .section-form-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .section-cancel-btn,
+  .section-create-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .section-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Design Column Styles */
+.design-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.design-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.design-btn:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+}
+
+.design-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+}
+
+/* Header styling for design column */
+.header-cell.design-col {
+  justify-content: center;
+  font-weight: 600;
+  color: #667eea;
+}

@@ -1,0 +1,175 @@
+/* Top App Bar - Relative positioning */
+.app-bar {
+  position: relative;
+  width: 100%;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.app-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  background: #f8f9fa;
+}
+
+.back-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.app-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.app-title h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+  .dragon-logo {
+    width: 80px;
+    height: 80px;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 16px rgba(255, 107, 107, 0.6));
+  }
+  
+  .dragon-logo:hover {
+    transform: scale(1.15) rotate(-5deg);
+    filter: drop-shadow(0 0 24px rgba(255, 107, 107, 0.8)) brightness(1.2);
+  }
+  
+  .brand-text {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 25%, #ffa8a8 50%, #ff6b6b 75%, #ff8e8e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(255, 107, 107, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 4px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-family: 'Arial Black', sans-serif;
+  }
+  
+  .brand-text:hover {
+    transform: translateY(-4px) scale(1.05);
+    filter: brightness(1.3);
+    text-shadow: 0 0 30px rgba(255, 107, 107, 0.8), 0 8px 16px rgba(0, 0, 0, 0.4);
+  }
+
+.app-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.app-bar-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.notification-btn,
+.profile-menu-btn {
+  background: none !important;
+  border: none !important;
+  font-size: 10px !important;
+  cursor: pointer;
+  padding: 4px !important;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.notification-btn:hover,
+.profile-menu-btn:hover {
+  background: #f8f9fa;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-bar-content {
+    padding: 0 16px;
+  }
+  
+  .back-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  
+  .back-icon {
+    font-size: 16px;
+  }
+  
+  .app-title h1 {
+    font-size: 16px;
+  }
+  
+  .brand-text {
+    font-size: 44px;
+    letter-spacing: 2px;
+  }
+  
+  .dragon-logo {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 0 12px rgba(255, 107, 107, 0.5));
+  }
+  
+  .brand-container {
+    gap: 8px;
+  }
+  
+  .app-logo {
+    height: 32px;
+  }
+  
+  .notification-btn,
+  .profile-menu-btn {
+    font-size: 9px !important;
+    padding: 3px !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
