@@ -3,7 +3,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { HiPlus, HiCamera, HiCog, HiTrash, HiLink, HiSelector } from 'react-icons/hi';
 import { HiViewfinderCircle } from 'react-icons/hi2';
-import SystemDrawer from '../../EditorControls/PropertiesManagement/SystemDrawer';
+import WhatsAppBottomSheet, { WhatsAppTab } from '../../EditorControls/bottom-sheet/WhatsAppBottomSheet';
+import { IoResizeOutline, IoPlayOutline, IoNavigateOutline } from 'react-icons/io5';
+import HorizontalBannerDimensions from '../../EditorControls/bottom-sheet/contents/banner/HorizontalBannerDimensions';
+import HorizontalBannerAutoSlide from '../../EditorControls/bottom-sheet/contents/banner/HorizontalBannerAutoSlide';
+import HorizontalBannerNavigation from '../../EditorControls/bottom-sheet/contents/banner/HorizontalBannerNavigation';
 import CreateLink, { LinkData } from '../../EditorControls/PropertiesManagement/CreateLink';
 import './CompSlidingBannerComp.css';
 import '../../EditorControls/PropertiesManagement/SystemControlIcons.css';
@@ -533,128 +537,62 @@ const CompSlidingBannerComp: React.FC<CompSlidingBannerCompProps> = ({
         style={{ display: 'none' }}
       />
 
-      {/* Settings Drawer */}
-      <SystemDrawer
+      {/* WhatsApp-Style Bottom Sheet */}
+      <WhatsAppBottomSheet
         isOpen={showSettings}
         onClose={() => setShowSettings(false)}
         title="Banner Settings"
-        width={350}
-        position="right"
-        pushContent={true}
-      >
-        {/* Dimensions */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Dimensions</h4>
-          
-          {/* Height */}
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Height</span>
-              <span className="drawer-range-value">{settings.height}px</span>
-            </div>
-            <input
-              type="range"
-              min="200"
-              max="1200"
-              value={settings.height}
-              onChange={(e) => updateSetting('height', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-
-          {/* Width */}
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Width</span>
-              <span className="drawer-range-value">{settings.width}%</span>
-            </div>
-            <input
-              type="range"
-              min="30"
-              max="100"
-              value={settings.width}
-              onChange={(e) => updateSetting('width', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-
-          {/* Border Radius */}
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Border Radius</span>
-              <span className="drawer-range-value">{settings.borderRadius}px</span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="30"
-              value={settings.borderRadius}
-              onChange={(e) => updateSetting('borderRadius', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-
-        {/* Auto Slide */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Auto Slide</h4>
-          <div className="drawer-form-group">
-            <label className="drawer-form-label">
-              <input
-                type="checkbox"
-                checked={settings.autoSlide}
-                onChange={(e) => updateSetting('autoSlide', e.target.checked)}
-                className="drawer-checkbox"
-              />
-              Enable auto-slide
-            </label>
-          </div>
-          
-          {settings.autoSlide && (
-            <div className="drawer-range-container">
-              <div className="drawer-range-label">
-                <span>Slide Interval</span>
-                <span className="drawer-range-value">{settings.slideInterval}s</span>
+        height="250px"
+        tabs={[
+          {
+            id: 'dimensions',
+            label: 'Size',
+            icon: <IoResizeOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalBannerDimensions
+                  height={settings.height}
+                  width={settings.width}
+                  borderRadius={settings.borderRadius}
+                  onHeightChange={(value) => updateSetting('height', value)}
+                  onWidthChange={(value) => updateSetting('width', value)}
+                  onBorderRadiusChange={(value) => updateSetting('borderRadius', value)}
+                />
               </div>
-              <input
-                type="range"
-                min="2"
-                max="10"
-                value={settings.slideInterval}
-                onChange={(e) => updateSetting('slideInterval', Number(e.target.value))}
-                className="drawer-range"
-              />
-            </div>
-          )}
-        </div>
-
-        {/* Navigation Controls */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Navigation</h4>
-          <div className="drawer-form-group">
-            <label className="drawer-form-label">
-              <input
-                type="checkbox"
-                checked={settings.showDots}
-                onChange={(e) => updateSetting('showDots', e.target.checked)}
-                className="drawer-checkbox"
-              />
-              Show slide dots
-            </label>
-          </div>
-          <div className="drawer-form-group">
-            <label className="drawer-form-label">
-              <input
-                type="checkbox"
-                checked={settings.showArrows}
-                onChange={(e) => updateSetting('showArrows', e.target.checked)}
-                className="drawer-checkbox"
-              />
-              Show navigation arrows
-            </label>
-          </div>
-        </div>
-      </SystemDrawer>
+            )
+          },
+          {
+            id: 'autoslide',
+            label: 'Auto Slide',
+            icon: <IoPlayOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalBannerAutoSlide
+                  autoSlide={settings.autoSlide}
+                  slideInterval={settings.slideInterval}
+                  onAutoSlideChange={(value) => updateSetting('autoSlide', value)}
+                  onSlideIntervalChange={(value) => updateSetting('slideInterval', value)}
+                />
+              </div>
+            )
+          },
+          {
+            id: 'navigation',
+            label: 'Navigation',
+            icon: <IoNavigateOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalBannerNavigation
+                  showDots={settings.showDots}
+                  showArrows={settings.showArrows}
+                  onShowDotsChange={(value) => updateSetting('showDots', value)}
+                  onShowArrowsChange={(value) => updateSetting('showArrows', value)}
+                />
+              </div>
+            )
+          }
+        ]}
+      />
 
       {/* Link Editor Drawer */}
       <CreateLink

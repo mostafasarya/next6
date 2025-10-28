@@ -3,7 +3,12 @@
 import React, { useState, useRef } from 'react';
 import { HiPlus, HiCamera, HiCog, HiTrash, HiSelector, HiX, HiLink } from 'react-icons/hi';
 import { HiViewfinderCircle } from 'react-icons/hi2';
-import SystemDrawer from '../../EditorControls/PropertiesManagement/SystemDrawer';
+import WhatsAppBottomSheet from '../../EditorControls/bottom-sheet/WhatsAppBottomSheet';
+import HorizontalViewType from '../../EditorControls/bottom-sheet/contents/photo-grid/HorizontalViewType';
+import HorizontalGridColumns from '../../EditorControls/bottom-sheet/contents/photo-grid/HorizontalGridColumns';
+import HorizontalImageDimensions from '../../EditorControls/bottom-sheet/contents/photo-grid/HorizontalImageDimensions';
+import HorizontalImageStyling from '../../EditorControls/bottom-sheet/contents/photo-grid/HorizontalImageStyling';
+import HorizontalPhotoSettings from '../../EditorControls/bottom-sheet/contents/photo-grid/HorizontalPhotoSettings';
 import StyleTextUser from '../../EditorControls/PropertiesManagement/StyleTextUser';
 import CreateLink, { LinkData } from '../../EditorControls/PropertiesManagement/CreateLink';
 import '../../EditorControls/PropertiesManagement/SystemControlIcons.css';
@@ -441,169 +446,72 @@ const CompPhotoGridDesign: React.FC<CompPhotoGridDesignProps> = ({
         )}
       </div>
 
-      {/* Settings Drawer */}
-      <SystemDrawer
+      {/* Settings Bottom Sheet */}
+      <WhatsAppBottomSheet
         isOpen={showSettings}
         onClose={() => setShowSettings(false)}
-        title="Gallery Settings"
-        width={350}
-        position="right"
-        pushContent={true}
-      >
-        {/* View Type */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">View Type</h4>
-          <div className="drawer-form-group">
-            <label className="drawer-form-label">Layout Style</label>
-            <div className="view-type-buttons">
-              <button
-                className={`view-type-btn ${settings.viewType === 'grid' ? 'active' : ''}`}
-                onClick={() => updateSetting('viewType', 'grid')}
-              >
-                <HiViewfinderCircle /> Grid
-              </button>
-              <button
-                className={`view-type-btn ${settings.viewType === 'horizontal' ? 'active' : ''}`}
-                onClick={() => updateSetting('viewType', 'horizontal')}
-              >
-                <HiViewfinderCircle /> Horizontal
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Grid Columns (only for grid view) */}
-        {settings.viewType === 'grid' && (
-          <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-            <h4 className="drawer-section-title">Grid Columns</h4>
-            <div className="drawer-range-container">
-              <div className="drawer-range-label">
-                <span>Columns</span>
-                <span className="drawer-range-value">{settings.gridColumns}</span>
+        height="250px"
+        tabs={[
+          {
+            id: 'layout',
+            label: 'Layout',
+            icon: '📐',
+            content: (
+              <div className="space-y-6">
+                <HorizontalViewType
+                  viewType={settings.viewType}
+                  onChange={(viewType) => updateSetting('viewType', viewType)}
+                />
+                {settings.viewType === 'grid' && (
+                  <HorizontalGridColumns
+                    gridColumns={settings.gridColumns}
+                    onChange={(columns) => updateSetting('gridColumns', columns)}
+                  />
+                )}
               </div>
-              <input
-                type="range"
-                min="1"
-                max="5"
-                value={settings.gridColumns}
-                onChange={(e) => updateSetting('gridColumns', Number(e.target.value))}
-                className="drawer-range"
+            )
+          },
+          {
+            id: 'dimensions',
+            label: 'Size',
+            icon: '📏',
+            content: (
+              <HorizontalImageDimensions
+                imageWidth={settings.imageWidth}
+                imageHeight={settings.imageHeight}
+                onWidthChange={(width) => updateSetting('imageWidth', width)}
+                onHeightChange={(height) => updateSetting('imageHeight', height)}
               />
-            </div>
-          </div>
-        )}
-
-        {/* Image Width */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Image Width</h4>
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Width</span>
-              <span className="drawer-range-value">{settings.imageWidth}px</span>
-            </div>
-            <input
-              type="range"
-              min="150"
-              max="600"
-              value={settings.imageWidth}
-              onChange={(e) => updateSetting('imageWidth', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-
-        {/* Image Height */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Image Height</h4>
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Height</span>
-              <span className="drawer-range-value">{settings.imageHeight}px</span>
-            </div>
-            <input
-              type="range"
-              min="150"
-              max="600"
-              value={settings.imageHeight}
-              onChange={(e) => updateSetting('imageHeight', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-
-        {/* Image Spacing */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Image Spacing</h4>
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Spacing</span>
-              <span className="drawer-range-value">{settings.imageSpacing}px</span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="40"
-              value={settings.imageSpacing}
-              onChange={(e) => updateSetting('imageSpacing', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-
-        {/* Border Radius */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Border Radius</h4>
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Radius</span>
-              <span className="drawer-range-value">{settings.borderRadius}px</span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="24"
-              value={settings.borderRadius}
-              onChange={(e) => updateSetting('borderRadius', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-
-        {/* Show Captions */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Captions</h4>
-          <div className="drawer-form-group">
-            <label className="drawer-form-label">
-              <input
-                type="checkbox"
-                checked={settings.showCaptions}
-                onChange={(e) => updateSetting('showCaptions', e.target.checked)}
-                className="drawer-checkbox"
+            )
+          },
+          {
+            id: 'styling',
+            label: 'Style',
+            icon: '🎨',
+            content: (
+              <HorizontalImageStyling
+                imageSpacing={settings.imageSpacing}
+                borderRadius={settings.borderRadius}
+                onSpacingChange={(spacing) => updateSetting('imageSpacing', spacing)}
+                onBorderRadiusChange={(radius) => updateSetting('borderRadius', radius)}
               />
-              Show photo captions
-            </label>
-          </div>
-        </div>
-
-        {/* Max Photos */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Maximum Photos</h4>
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Max Photos</span>
-              <span className="drawer-range-value">{settings.maxPhotos}</span>
-            </div>
-            <input
-              type="range"
-              min="4"
-              max="20"
-              value={settings.maxPhotos}
-              onChange={(e) => updateSetting('maxPhotos', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-      </SystemDrawer>
+            )
+          },
+          {
+            id: 'settings',
+            label: 'Options',
+            icon: '⚙️',
+            content: (
+              <HorizontalPhotoSettings
+                showCaptions={settings.showCaptions}
+                maxPhotos={settings.maxPhotos}
+                onShowCaptionsChange={(show) => updateSetting('showCaptions', show)}
+                onMaxPhotosChange={(max) => updateSetting('maxPhotos', max)}
+              />
+            )
+          }
+        ]}
+      />
 
       {/* Create Link Drawer */}
       <CreateLink

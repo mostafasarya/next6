@@ -264,18 +264,6 @@ const CompFeaturedProductDesign: React.FC<CompFeaturedProductDesignProps> = ({
           </div>
         )}
       </div>
-
-      {/* Footer Info */}
-      <div className="featured-product-footer">
-        <div style={{
-          fontSize: '12px',
-          color: '#6b7280',
-          textAlign: 'center',
-          padding: '10px'
-        }}>
-          ✨ This product is highlighted as a featured item
-        </div>
-      </div>
     </div>
   );
 };

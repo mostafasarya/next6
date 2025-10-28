@@ -2,7 +2,12 @@
 
 import React, { useState } from 'react';
 import { HiCog, HiViewfinderCircle, HiSelector, HiPlus } from 'react-icons/hi';
-import SystemDrawer from '../../EditorControls/PropertiesManagement/SystemDrawer';
+import WhatsAppBottomSheet, { WhatsAppTab } from '../../EditorControls/bottom-sheet/WhatsAppBottomSheet';
+import { IoGridOutline, IoPhonePortraitOutline, IoDesktopOutline, IoResizeOutline, IoSettingsOutline } from 'react-icons/io5';
+import HorizontalDisplayType from '../../EditorControls/bottom-sheet/contents/product-grid/HorizontalDisplayType';
+import HorizontalGridColumns from '../../EditorControls/bottom-sheet/contents/product-grid/HorizontalGridColumns';
+import HorizontalSpacing from '../../EditorControls/bottom-sheet/contents/product-grid/HorizontalSpacing';
+import HorizontalSettings from '../../EditorControls/bottom-sheet/contents/product-grid/HorizontalSettings';
 import ProductContainerDisplay from '../ProductContainer/ProductContainerDisplay';
 import StyleTextUser from '../../EditorControls/PropertiesManagement/StyleTextUser';
 import '../../EditorControls/PropertiesManagement/SystemControlIcons.css';
@@ -389,151 +394,93 @@ const CompProductDisplayDesign: React.FC<CompProductDisplayDesignProps> = ({
         </div>
       )}
 
-      {/* Settings Drawer */}
-      <SystemDrawer
+      {/* WhatsApp-Style Bottom Sheet */}
+      <WhatsAppBottomSheet
         isOpen={showSettings}
         onClose={() => setShowSettings(false)}
         title="Product Display Settings"
-        width={350}
-        position="right"
-        pushContent={true}
-      >
-        {/* View Type */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Display Type</h4>
-          <div className="drawer-form-group">
-            <label className="drawer-form-label">Layout Style</label>
-            <div className="view-type-buttons">
-              <button
-                className={`view-type-btn ${settings.viewType === 'grid' ? 'active' : ''}`}
-                onClick={() => updateSetting('viewType', 'grid')}
-              >
-                🔲 Grid
-              </button>
-              <button
-                className={`view-type-btn ${settings.viewType === 'horizontal' ? 'active' : ''}`}
-                onClick={() => updateSetting('viewType', 'horizontal')}
-              >
-                ↔️ Horizontal
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Columns (only for grid view) */}
-        {settings.viewType === 'grid' && (
-          <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-            <h4 className="drawer-section-title">Mobile Columns</h4>
-            <div className="drawer-form-group">
-              <label className="drawer-form-label">Columns on Mobile</label>
-              <div className="mobile-columns-buttons">
-                <button
-                  className={`mobile-column-btn ${settings.mobileColumns === 1 ? 'active' : ''}`}
-                  onClick={() => updateSetting('mobileColumns', 1)}
-                >
-                  1 Column
-                </button>
-                <button
-                  className={`mobile-column-btn ${settings.mobileColumns === 2 ? 'active' : ''}`}
-                  onClick={() => updateSetting('mobileColumns', 2)}
-                >
-                  2 Columns
-                </button>
+        height="250px"
+        tabs={[
+          {
+            id: 'display',
+            label: 'Display',
+            icon: <IoGridOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalDisplayType
+                  value={settings.viewType}
+                  onChange={(value) => updateSetting('viewType', value)}
+                />
               </div>
-            </div>
-          </div>
-        )}
-
-        {/* Web Columns (only for grid view) */}
-        {settings.viewType === 'grid' && (
-          <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-            <h4 className="drawer-section-title">Web Columns</h4>
-            <div className="drawer-form-group">
-              <label className="drawer-form-label">Columns on Desktop</label>
-              <div className="web-columns-buttons">
-                <button
-                  className={`web-column-btn ${settings.webColumns === 2 ? 'active' : ''}`}
-                  onClick={() => updateSetting('webColumns', 2)}
-                >
-                  2
-                </button>
-                <button
-                  className={`web-column-btn ${settings.webColumns === 3 ? 'active' : ''}`}
-                  onClick={() => updateSetting('webColumns', 3)}
-                >
-                  3
-                </button>
-                <button
-                  className={`web-column-btn ${settings.webColumns === 4 ? 'active' : ''}`}
-                  onClick={() => updateSetting('webColumns', 4)}
-                >
-                  4
-                </button>
-                <button
-                  className={`web-column-btn ${settings.webColumns === 5 ? 'active' : ''}`}
-                  onClick={() => updateSetting('webColumns', 5)}
-                >
-                  5
-                </button>
+            )
+          },
+          {
+            id: 'mobile',
+            label: 'Mobile',
+            icon: <IoPhonePortraitOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalGridColumns
+                  value={settings.mobileColumns}
+                  onChange={(value) => updateSetting('mobileColumns', value)}
+                  min={1}
+                  max={2}
+                  label="Mobile Columns"
+                  type="mobile"
+                />
               </div>
-            </div>
-          </div>
-        )}
-
-        {/* Product Spacing */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Product Spacing</h4>
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Spacing</span>
-              <span className="drawer-range-value">{settings.productSpacing}px</span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="50"
-              value={settings.productSpacing}
-              onChange={(e) => updateSetting('productSpacing', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-
-        {/* Max Products */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Maximum Products</h4>
-          <div className="drawer-range-container">
-            <div className="drawer-range-label">
-              <span>Max Products</span>
-              <span className="drawer-range-value">{settings.maxProducts}</span>
-            </div>
-            <input
-              type="range"
-              min="2"
-              max="20"
-              value={settings.maxProducts}
-              onChange={(e) => updateSetting('maxProducts', Number(e.target.value))}
-              className="drawer-range"
-            />
-          </div>
-        </div>
-
-        {/* Show Load More */}
-        <div className="drawer-section" onClick={(e) => e.stopPropagation()}>
-          <h4 className="drawer-section-title">Load More Button</h4>
-          <div className="drawer-form-group">
-            <label className="drawer-form-label">
-              <input
-                type="checkbox"
-                checked={settings.showLoadMore}
-                onChange={(e) => updateSetting('showLoadMore', e.target.checked)}
-                className="drawer-checkbox"
-              />
-              Show "Load More" button
-            </label>
-          </div>
-        </div>
-      </SystemDrawer>
+            )
+          },
+          {
+            id: 'desktop',
+            label: 'Desktop',
+            icon: <IoDesktopOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalGridColumns
+                  value={settings.webColumns}
+                  onChange={(value) => updateSetting('webColumns', value)}
+                  min={2}
+                  max={5}
+                  label="Desktop Columns"
+                  type="web"
+                />
+              </div>
+            )
+          },
+          {
+            id: 'spacing',
+            label: 'Spacing',
+            icon: <IoResizeOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalSpacing
+                  value={settings.productSpacing}
+                  onChange={(value) => updateSetting('productSpacing', value)}
+                  min={0}
+                  max={50}
+                  label="Product Spacing"
+                />
+              </div>
+            )
+          },
+          {
+            id: 'advanced',
+            label: 'Advanced',
+            icon: <IoSettingsOutline className="w-4 h-4" />,
+            content: (
+              <div className="py-4">
+                <HorizontalSettings
+                  maxProducts={settings.maxProducts}
+                  showLoadMore={settings.showLoadMore}
+                  onMaxProductsChange={(value) => updateSetting('maxProducts', value)}
+                  onShowLoadMoreChange={(value) => updateSetting('showLoadMore', value)}
+                />
+              </div>
+            )
+          }
+        ]}
+      />
     </div>
   );
 };
